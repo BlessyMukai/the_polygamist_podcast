@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Love, Secrets, and the Second Wife</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, candid, a little dramatic, like the episode itself
+   IDEA: a podcast episode page, the sleeve the recording comes in
+   PICTURE: the cover art, large, beside the title and a custom player
+   COLOUR and TYPE: wine ground, coral accent, cream text; DM Serif Display over Inter
+   LAYOUT: wine hero with cover + player, then summary, quote, topics, sources, transcript */
+:root{color-scheme:light dark;
+--wine:#5B1220;--coral:#E8574A;--cream:#F6E7D8;
+--bg:light-dark(#FFFBF6,#1B0A0E);--ink:light-dark(#2A0B12,#F3E4D6);--soft:light-dark(#6B4A50,#C9AFA9);
+--card:light-dark(#F6E7D8,#2A1116);--line:light-dark(#E6CFC0,#44222A);--link:light-dark(#A8322A,#F08A7E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+h1,h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--wine);color:var(--cream)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"c t" "c p";column-gap:clamp(24px,4vw,56px);row-gap:0;align-items:center}
+.cover{grid-area:c}.text{grid-area:t;align-self:end}.pl{grid-area:p;align-self:start}
+.cover{width:100%;aspect-ratio:1;border-radius:6px;display:block;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.meta li{font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;background:rgba(246,231,216,.12);color:var(--cream)}
+.hero h1{font-size:clamp(38px,5vw,56px);color:var(--cream)}
+.hero h1 em{color:var(--coral)}
+.sub{font-size:19px;margin:14px 0 28px;color:#F0D8C6}
+.player{background:rgba(0,0,0,.22);border-radius:14px;padding:18px 20px}
+.prow{display:flex;align-items:center;gap:14px}
+.play{flex:none;width:60px;height:60px;border-radius:50%;border:0;background:var(--coral);color:#2A0B12;cursor:pointer;display:grid;place-items:center}
+.play:focus-visible,.ctl:focus-visible,input[type=range]:focus-visible,summary:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.play svg{width:26px;height:26px}
+.track{flex:1;display:flex;flex-direction:column;gap:6px}
+.track b{font-weight:600;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--coral);height:28px;margin:0}
+.times{display:flex;justify-content:space-between;font-size:13px;color:#E3C6B4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctls{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ctl{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(246,231,216,.35);background:transparent;color:var(--cream);font:600 14px Inter,sans-serif;cursor:pointer}
+.ctl:hover{background:rgba(246,231,216,.1)}
+.body .wrap{max-width:760px}
+.body h2{font-size:clamp(30px,4vw,40px);margin:56px 0 16px}
+.body h2:first-child{margin-top:0}
+.lede{font-size:21px;line-height:1.5}
+.ask{background:var(--card);border-radius:10px;padding:20px 24px;font-weight:600;margin:28px 0 0}
+blockquote{margin:56px 0 0;padding:36px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+blockquote p{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0;text-wrap:balance}
+blockquote footer{margin-top:14px;font-size:15px;color:var(--soft)}
+.topics{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.topics li{display:grid;grid-template-columns:2.4em minmax(0,1fr);padding:14px 0;border-bottom:1px solid var(--line)}
+.topics li span{font-family:'DM Serif Display',Georgia,serif;font-size:22px;color:var(--link);line-height:1.2}
+.topics li b{display:block}
+.topics li small{font-size:15px;color:var(--soft)}
+.cites p{padding-left:2em;text-indent:-2em;margin:0 0 14px}
+.note{font-size:14px;color:var(--soft)}
+details{margin-top:12px;border:1px solid var(--line);border-radius:10px}
+summary{cursor:pointer;padding:16px 20px;font-weight:600;min-height:44px}
+.tx{padding:4px 20px 20px;font-size:16px}
+.tx h3{font:600 14px Inter,sans-serif;color:var(--link);margin:28px 0 8px}
+.tx p{margin:0 0 10px}
+.tx .sp{font-weight:700}
+.tx .dir{font-style:italic;color:var(--soft)}
+footer.site{border-top:1px solid var(--line);font-size:14px;color:var(--soft);text-align:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "c" "p";row-gap:24px}.cover{max-width:460px;margin:0 auto}}
+@media(prefers-reduced-motion:no-preference){.play{transition:transform .15s}.play:active{transform:scale(.94)}}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+<div class="wrap">
+  <img class="cover" src="cover.png" alt="Podcast cover: a man holds his head in front of a broken heart while two women point at him and shout 'Who is she?!' and 'Where were you?!'">
+    <div class="text">
+      <ul class="meta"><li>Podcast episode</li><li>Interview</li><li>16 min</li><li>November 2026</li></ul>
+      <h1>Love, Secrets, and the <em>Second Wife</em></h1>
+      <p class="sub">An honest conversation about polygamy, divorce, and second chances</p>
+    </div>
+    <div class="player pl" role="region" aria-label="Episode player">
+      <div class="prow">
+        <button class="play" id="play" aria-label="Play episode">
+          <svg id="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        </button>
+        <div class="track">
+          <b>Love, Secrets, and the Second Wife</b>
+          <input type="range" id="seek" min="0" max="981" value="0" step="1" aria-label="Seek">
+          <div class="times"><span id="cur">0:00</span><span id="dur">16:21</span></div>
+        </div>
+      </div>
+      <div class="ctls">
+        <button class="ctl" id="back">Back 15s</button>
+        <button class="ctl" id="fwd">Forward 15s</button>
+        <button class="ctl" id="rate" aria-label="Playback speed">Speed 1×</button>
+      </div>
+      <audio id="aud" src="episode.mp3" preload="metadata"></audio>
+    </div>
+</div>
+</section>
+
+<main class="band body">
+<div class="wrap">
+  <h2>About this episode</h2>
+  <p class="lede">Marriage is supposed to be built on love, honesty, and trust. But what happens when a husband secretly marries another woman without his first wife's knowledge? Can love survive betrayal, and how much influence should culture have on the decisions people make in marriage?</p>
+  <p>Inspired by my analysis essay about the documentary <i>The Polygamist</i>, this podcast explores the complicated realities of polygamous relationships, especially when secrecy and dishonesty are involved.</p>
+  <p>In this episode, I interview a man who experienced a polygamous marriage that eventually ended in divorce. Through an informal conversation filled with laughter, difficult memories, and personal reflections, we discuss why he decided to marry another woman, how his first wife discovered the truth, the challenges of managing two relationships, and the emotional consequences of divorce.</p>
+  <p>We also explore how cultural expectations can influence marriage and whether traditions should outweigh honesty, respect, and personal choice.</p>
+  <p class="ask">This episode encourages listeners to think about an important question: Is polygamy itself the problem, or does the real problem begin when trust and communication disappear?</p>
+
+  <blockquote>
+    <p>“I would tell him not to build a marriage on secrets.”</p>
+    <footer>Our guest, on what he would tell his younger self</footer>
+  </blockquote>
+
+  <h2>Show notes</h2>
+  <ol class="topics">
+    <li><span>1</span><div><b>The beginning of the marriage</b><small>The life he imagined with his first wife, and how another woman came into the picture.</small></div></li>
+    <li><span>2</span><div><b>The second marriage</b><small>Marrying again in secret, juggling two households, and the cultural belief that polygamy was acceptable.</small></div></li>
+    <li><span>3</span><div><b>When the secret came out</b><small>How his first wife found out before he told her, and why the secrecy hurt more than the marriage itself.</small></div></li>
+    <li><span>4</span><div><b>Love, jealousy, and money</b><small>Whether a man can love two women, and the strain of dividing time and money between two families.</small></div></li>
+    <li><span>5</span><div><b>The divorce</b><small>Trying to rebuild trust, taking responsibility, and family pressure on his wife to accept the situation.</small></div></li>
+    <li><span>6</span><div><b>Life after divorce</b><small>Loneliness, lessons about honesty, and whether he still believes in marriage.</small></div></li>
+    <li><span>7</span><div><b>Advice to his younger self</b><small>Final reflections, and how the conversation connects back to <i>The Polygamist</i>.</small></div></li>
+  </ol>
+
+  <h2>Works cited</h2>
+  <div class="cites">
+    <p>Anonymous. Personal interview. 27 Nov. 2026.</p>
+    <p>LastName, FirstName. “Title of Your Analysis Essay.” Unpublished essay, Course Name, 2026.</p>
+    <p><i>The Polygamist</i>. Created by Akin Omotoso, based on the novel by Sue Nyathi, Netflix, 2026.</p>
+  </div>
+  <p class="note">Our guest asked to remain anonymous. Citations follow MLA 9th edition.</p>
+
+  <h2>Transcript</h2>
+  <details>
+    <summary>Read the full transcript</summary>
+    <div class="tx"><h3>Introduction</h3>
+<p><span class="sp">Host:</span> Hello, hello, everyone! Welcome to today&#x27;s podcast! I hope you&#x27;re all doing well.</p>
+<p>Today we&#x27;re discussing something that can turn a peaceful family gathering into a serious debate. We&#x27;re talking about marriage, polygamy, secrets, and divorce.</p>
+<p>You know, sometimes marriage between two people is already complicated. Now imagine bringing another person into the picture! Ah, the mathematics of love can become very difficult! (Laughs.)</p>
+<p>But seriously, this topic came to mind when I wrote my analysis essay about the documentary <i>The Polygamist</i>. It made me think about culture, relationships, and how people experience polygamous marriages differently.</p>
+<p>Today, I have a special guest joining me over the phone. He&#x27;s a man who experienced a polygamous marriage that eventually ended in divorce.</p>
+<p>Welcome to the podcast! How are you?</p>
+<p><span class="sp">Guest:</span> (Laughs.) I&#x27;m doing well, thank you. But I&#x27;m a little nervous about this conversation!</p>
+<p><span class="sp">Host:</span> Why? Are you afraid I&#x27;m going to ask difficult questions?</p>
+<p><span class="sp">Guest:</span> Knowing you, I&#x27;m sure you will!</p>
+<p><span class="sp">Host:</span> (Laughs.) Don&#x27;t worry. I promise we&#x27;re not holding a court hearing today. No judge, no lawyers, just a conversation!</p>
+<p><span class="sp">Guest:</span> That&#x27;s good because I&#x27;ve already been through enough with divorce!</p>
+<p><span class="sp">Host:</span> (Laughs.) Okay, fair enough! Let&#x27;s get started.</p>
+<h3>Part 1: The Beginning of the Marriage</h3>
+<p><span class="sp">Host:</span> Take me back to the beginning. When you married your first wife, what kind of marriage did you imagine having?</p>
+<p><span class="sp">Guest:</span> I imagined a happy family, children, and growing old together. Like most people, I believed we would face life&#x27;s challenges together.</p>
+<p><span class="sp">Host:</span> And were you happy at the beginning?</p>
+<p><span class="sp">Guest:</span> Yes, we had good times. We were building our lives together. We had dreams and plans.</p>
+<p><span class="sp">Host:</span> So here&#x27;s my question. How did another woman come into the picture?</p>
+<p><span class="sp">Guest:</span> (Pause.) Well, that&#x27;s where things became complicated.</p>
+<p><span class="sp">Host:</span> Ah! I knew we would eventually reach the complicated part! (Laughs.)</p>
+<p><span class="sp">Guest:</span> (Laughs.) Yes. I met someone else, and over time, our relationship became serious.</p>
+<p><span class="sp">Host:</span> Did your first wife know about the relationship?</p>
+<p><span class="sp">Guest:</span> No, not at the beginning.</p>
+<p><span class="sp">Host:</span> Okay, wait. So your wife thought she was the only woman in your marriage, but you had another relationship?</p>
+<p><span class="sp">Guest:</span> Yes.</p>
+<p><span class="sp">Host:</span> Let me ask you directly. Why didn&#x27;t you tell her?</p>
+<p><span class="sp">Guest:</span> I was afraid of how she would react. I knew she would be hurt, and I didn&#x27;t want to face that conversation.</p>
+<p><span class="sp">Host:</span> But do you think keeping it a secret protected her, or did it make things worse?</p>
+<p><span class="sp">Guest:</span> Looking back, I think it made everything worse.</p>
+<h3>Part 2: The Second Marriage</h3>
+<p><span class="sp">Host:</span> So when did the relationship with the second woman become a marriage?</p>
+<p><span class="sp">Guest:</span> After some time, we decided to get married.</p>
+<p><span class="sp">Host:</span> And your first wife still didn&#x27;t know?</p>
+<p><span class="sp">Guest:</span> No.</p>
+<p><span class="sp">Host:</span> Eish! My brother, you were living a complicated life!</p>
+<p><span class="sp">Guest:</span> (Laughs.) You can say that again.</p>
+<p><span class="sp">Host:</span> I have to ask, how did you manage two households? Because I sometimes struggle to remember where I put my car keys. Now imagine remembering two anniversaries!</p>
+<p><span class="sp">Guest:</span> (Laughs.) It wasn&#x27;t easy.</p>
+<p><span class="sp">Host:</span> Two birthdays, two anniversaries, different family responsibilities. Did you ever confuse anything?</p>
+<p><span class="sp">Guest:</span> There were moments when managing time became difficult.</p>
+<p><span class="sp">Host:</span> But let&#x27;s talk seriously for a moment. Did you believe you had the right to marry another woman because of cultural traditions?</p>
+<p><span class="sp">Guest:</span> At the time, I believed polygamy was acceptable because it had existed in our culture for generations.</p>
+<p><span class="sp">Host:</span> I understand that argument, but here&#x27;s something I want to ask. Even if polygamy is accepted in some communities, shouldn&#x27;t the first wife have a say in whether she wants that kind of marriage?</p>
+<p><span class="sp">Guest:</span> Yes, I think she should.</p>
+<p><span class="sp">Host:</span> Because there&#x27;s a difference between agreeing to a polygamous marriage and discovering that you&#x27;re already in one.</p>
+<p><span class="sp">Guest:</span> That&#x27;s true.</p>
+<p><span class="sp">Host:</span> And did you consider how your decision might affect her emotionally?</p>
+<p><span class="sp">Guest:</span> I don&#x27;t think I fully understood the consequences at the time.</p>
+<h3>Part 3: When the Secret Came Out</h3>
+<p><span class="sp">Host:</span> Now, this is probably the most difficult part of the story. How did your first wife eventually find out?</p>
+<p><span class="sp">Guest:</span> She discovered that I had another wife.</p>
+<p><span class="sp">Host:</span> Did you tell her yourself?</p>
+<p><span class="sp">Guest:</span> No, she found out before I had that conversation with her.</p>
+<p><span class="sp">Host:</span> Oh, wow.</p>
+<p class="dir">[Pause.]</p>
+<p><span class="sp">Host:</span> Can I ask how she reacted?</p>
+<p><span class="sp">Guest:</span> She was devastated. She felt betrayed and couldn&#x27;t understand why I had kept something so important from her.</p>
+<p><span class="sp">Host:</span> And what did you say to her?</p>
+<p><span class="sp">Guest:</span> I tried to explain myself, but she was very hurt.</p>
+<p><span class="sp">Host:</span> Did you apologize?</p>
+<p><span class="sp">Guest:</span> Yes.</p>
+<p><span class="sp">Host:</span> Did she accept your apology?</p>
+<p><span class="sp">Guest:</span> Not immediately. She needed time.</p>
+<p><span class="sp">Host:</span> I can imagine. Because discovering another wife isn&#x27;t like discovering your husband bought a new pair of shoes without telling you!</p>
+<p><span class="sp">Guest:</span> (Laughs softly.) No, it&#x27;s definitely not.</p>
+<p><span class="sp">Host:</span> But seriously, do you think the biggest problem was having another wife or keeping the marriage a secret?</p>
+<p><span class="sp">Guest:</span> I think the secrecy damaged the trust more than anything.</p>
+<p><span class="sp">Host:</span> That&#x27;s interesting. Sometimes people discuss polygamy mainly in terms of culture or religion, but trust is also an important part of marriage.</p>
+<p><span class="sp">Guest:</span> Exactly.</p>
+<p><span class="sp">Host:</span> What would you say to someone who argues that because polygamy is part of certain traditions, a man doesn&#x27;t need to explain his decision?</p>
+<p><span class="sp">Guest:</span> I would say that traditions shouldn&#x27;t be used as an excuse to ignore another person&#x27;s feelings.</p>
+<h3>Part 4: Love, Jealousy, and Financial Responsibilities</h3>
+<p><span class="sp">Host:</span> Let me ask something that people often wonder about. Can a man genuinely love two women at the same time?</p>
+<p><span class="sp">Guest:</span> I believe it&#x27;s possible to have feelings for more than one person.</p>
+<p><span class="sp">Host:</span> But is having feelings for someone the same as being able to give them the time, attention, and respect they deserve?</p>
+<p><span class="sp">Guest:</span> No, those are different things.</p>
+<p><span class="sp">Host:</span> Exactly! Because love might be unlimited, but time and money definitely aren&#x27;t! (Laughs.)</p>
+<p><span class="sp">Guest:</span> (Laughs.) That&#x27;s true.</p>
+<p><span class="sp">Host:</span> So how did you manage financial responsibilities between the two households?</p>
+<p><span class="sp">Guest:</span> It became difficult. Both households had needs, and sometimes I struggled to meet everyone&#x27;s expectations.</p>
+<p><span class="sp">Host:</span> Did money ever become a source of arguments?</p>
+<p><span class="sp">Guest:</span> Yes, especially when one household felt it wasn&#x27;t receiving enough support.</p>
+<p><span class="sp">Host:</span> And what about jealousy? Did you experience situations where one wife felt you were giving the other more attention?</p>
+<p><span class="sp">Guest:</span> Yes. Sometimes there were disagreements about the time I spent with each family.</p>
+<p><span class="sp">Host:</span> Did you ever feel overwhelmed?</p>
+<p><span class="sp">Guest:</span> Many times.</p>
+<p><span class="sp">Host:</span> I want to ask something personal. When you were experiencing those challenges, did you ever regret taking another wife?</p>
+<p><span class="sp">Guest:</span> There were times when I questioned my decisions.</p>
+<p><span class="sp">Host:</span> Do you think you were prepared for the emotional responsibilities of a polygamous marriage?</p>
+<p><span class="sp">Guest:</span> Probably not as much as I thought I was.</p>
+<p><span class="sp">Host:</span> That&#x27;s an important point. Sometimes we make decisions based on what we want without fully thinking about how they will affect other people.</p>
+<h3>Part 5: The Divorce</h3>
+<p><span class="sp">Host:</span> Eventually, your first marriage ended in divorce. Was that something you expected?</p>
+<p><span class="sp">Guest:</span> No. I hoped we could work through our problems.</p>
+<p><span class="sp">Host:</span> Did you try to save the marriage?</p>
+<p><span class="sp">Guest:</span> Yes. We had conversations, and I tried to apologize and rebuild trust.</p>
+<p><span class="sp">Host:</span> But things didn&#x27;t work out?</p>
+<p><span class="sp">Guest:</span> No. There was too much hurt.</p>
+<p><span class="sp">Host:</span> What was the most painful part of the divorce for you?</p>
+<p><span class="sp">Guest:</span> Losing the family life we had built. There were memories, plans, and years we had spent together.</p>
+<p><span class="sp">Host:</span> (Pause.) That must have been difficult.</p>
+<p><span class="sp">Guest:</span> It was. Even when you know you&#x27;ve made mistakes, losing a marriage is painful.</p>
+<p><span class="sp">Host:</span> Looking back, do you accept responsibility for the role you played in the breakdown of your marriage?</p>
+<p><span class="sp">Guest:</span> Yes. I made decisions that hurt someone I loved.</p>
+<p><span class="sp">Host:</span> That&#x27;s not always easy to admit.</p>
+<p><span class="sp">Guest:</span> No, but I&#x27;ve learned that making excuses doesn&#x27;t change what happened.</p>
+<p><span class="sp">Host:</span> Did your family support you during the divorce?</p>
+<p><span class="sp">Guest:</span> Some relatives supported me, while others were disappointed.</p>
+<p><span class="sp">Host:</span> Did anyone try to convince your wife to stay because polygamy was part of the culture?</p>
+<p><span class="sp">Guest:</span> Yes. Some believed she should accept the situation.</p>
+<p><span class="sp">Host:</span> But what do you think about that now?</p>
+<p><span class="sp">Guest:</span> I believe she had the right to decide what kind of marriage she wanted.</p>
+<p><span class="sp">Host:</span> I think that&#x27;s important. We can respect cultural traditions while still acknowledging that people have their own feelings, expectations, and choices.</p>
+<h3>Part 6: Life After Divorce</h3>
+<p><span class="sp">Host:</span> Let&#x27;s move to life after divorce. How did your life change?</p>
+<p><span class="sp">Guest:</span> There were many adjustments. Divorce changed my relationships, responsibilities, and how I saw myself.</p>
+<p><span class="sp">Host:</span> Did you ever feel lonely?</p>
+<p><span class="sp">Guest:</span> Yes, especially when I thought about the family life I had lost.</p>
+<p><span class="sp">Host:</span> Do you still have a relationship with your second wife?</p>
+<p><span class="sp">Guest:</span> That&#x27;s something I&#x27;d rather keep private.</p>
+<p><span class="sp">Host:</span> Of course. We respect that. This isn&#x27;t a family investigation! (Laughs.)</p>
+<p><span class="sp">Guest:</span> (Laughs.) Thank you.</p>
+<p><span class="sp">Host:</span> What have you learned about yourself through all this?</p>
+<p><span class="sp">Guest:</span> I&#x27;ve learned that honesty is important, even when telling the truth might be uncomfortable.</p>
+<p><span class="sp">Host:</span> Do you think you would handle things differently if you could go back?</p>
+<p><span class="sp">Guest:</span> Absolutely. I would communicate openly instead of avoiding difficult conversations.</p>
+<p><span class="sp">Host:</span> And do you still believe in marriage?</p>
+<p><span class="sp">Guest:</span> Yes. I don&#x27;t think one failed marriage means marriage itself is bad.</p>
+<p><span class="sp">Host:</span> Would you recommend polygamy to another man?</p>
+<p><span class="sp">Guest:</span> I wouldn&#x27;t tell someone what kind of marriage to choose. But I&#x27;d encourage them to think carefully about the responsibilities and make sure everyone involved understands and agrees to the arrangement.</p>
+<p><span class="sp">Host:</span> That&#x27;s a thoughtful answer.</p>
+<p><span class="sp">Guest:</span> Marriage is more than just love. It requires commitment, responsibility, and respect.</p>
+<h3>Part 7: Final Advice and Closing</h3>
+<p><span class="sp">Host:</span> Before we finish, I want to ask you a question. If you could sit down with your younger self, the man you were before all this happened, what would you tell him?</p>
+<p><span class="sp">Guest:</span> I would tell him to be honest, think carefully before making major decisions, and consider how his actions affect other people.</p>
+<p><span class="sp">Host:</span> Would you tell him not to marry another wife?</p>
+<p><span class="sp">Guest:</span> I would tell him not to build a marriage on secrets.</p>
+<p><span class="sp">Host:</span> That&#x27;s a powerful message.</p>
+<p><span class="sp">Guest:</span> Because once trust is broken, rebuilding it can be very difficult.</p>
+<p><span class="sp">Host:</span> I want to thank you for joining me today and being willing to discuss such a personal experience.</p>
+<p>I know some of these questions haven&#x27;t been easy.</p>
+<p><span class="sp">Guest:</span> Thank you for having me. But please, next time, choose an easier topic!</p>
+<p><span class="sp">Host:</span> (Laughs.) Like football?</p>
+<p><span class="sp">Guest:</span> Yes! Football would be much better.</p>
+<p><span class="sp">Host:</span> Ah, but football also causes heartbreak! Especially when your team loses in the last minute!</p>
+<p><span class="sp">Guest:</span> (Laughs.) At least with football, you can wait for the next match!</p>
+<p><span class="sp">Host:</span> (Laughing.) Fair enough!</p>
+<p>Well, everyone, that brings us to the end of today&#x27;s podcast.</p>
+<p>This conversation connects to the main questions I explored in my analysis essay about <i>The Polygamist</i>: how cultural expectations influence marriage, how people understand relationships differently, and how personal choices can affect entire families.</p>
+<p>One important lesson from today&#x27;s conversation is that polygamy is not experienced the same way by everyone. Some families may choose this arrangement openly, while others experience pain when secrecy and dishonesty are involved.</p>
+<p>Whatever our views about marriage, honesty, communication, mutual respect, and personal choice are important.</p>
+<p>Thank you for listening to <i>Love, Secrets, and the Second Wife</i>.</p>
+<p>Until next time, take care of yourselves!</p>
+<p><span class="sp">Guest:</span> Goodbye!</p>
+<p class="dir">[End of podcast.]</p></div>
+  </details>
+</div>
+</main>
+
+<footer class="band site">Love, Secrets, and the Second Wife · A podcast episode, November 2026</footer>
+
+<script>
+{
+const a=document.getElementById('aud'),play=document.getElementById('play'),ico=document.getElementById('ico'),
+seek=document.getElementById('seek'),cur=document.getElementById('cur'),dur=document.getElementById('dur'),rate=document.getElementById('rate');
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const PLAY='<path d="M8 5v14l11-7z" fill="currentColor"/>',PAUSE='<path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/>';
+play.addEventListener('click',()=>{if(a.paused){a.play().catch(()=>{})}else a.pause()});
+a.addEventListener('play',()=>{ico.innerHTML=PAUSE;play.setAttribute('aria-label','Pause episode')});
+a.addEventListener('pause',()=>{ico.innerHTML=PLAY;play.setAttribute('aria-label','Play episode')});
+a.addEventListener('loadedmetadata',()=>{if(isFinite(a.duration)){seek.max=Math.floor(a.duration);dur.textContent=fmt(a.duration)}});
+let dragging=false;
+seek.addEventListener('input',()=>{dragging=true;cur.textContent=fmt(seek.value)});
+seek.addEventListener('change',()=>{a.currentTime=+seek.value;dragging=false});
+a.addEventListener('timeupdate',()=>{if(!dragging){seek.value=Math.floor(a.currentTime);cur.textContent=fmt(a.currentTime)}});
+document.getElementById('back').addEventListener('click',()=>{a.currentTime=Math.max(0,a.currentTime-15)});
+document.getElementById('fwd').addEventListener('click',()=>{a.currentTime=Math.min(a.duration||981,a.currentTime+15)});
+const rates=[1,1.25,1.5,2,0.75];let ri=0;
+rate.addEventListener('click',()=>{ri=(ri+1)%rates.length;a.playbackRate=rates[ri];rate.textContent='Speed '+rates[ri]+'×'});
+}
+</script>
+</body>
+</html>
